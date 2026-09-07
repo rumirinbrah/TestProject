@@ -1,0 +1,70 @@
+package com.jetnsync.testeragp9.network_simulator
+
+import com.jetnsync.testeragp9.network_simulator.worms.DirtyResponseBody
+import com.jetnsync.testeragp9.util.logD
+import okhttp3.Interceptor
+import okhttp3.Response
+import okio.IOException
+import kotlin.random.Random
+
+class NetworkSimulatorInterceptor(
+    private val networkSimulator: NetworkSimulator
+) : Interceptor{
+
+    override fun intercept(chain: Interceptor.Chain): Response {
+        val config = networkSimulator.config.value
+
+        //======== OFFLINE =======
+        if(!networkSimulator.isOnline.value){
+            logD {
+                "intercept : Device offline"
+            }
+            throw IOException("Simulated network unavailable")
+        }
+
+        //======== FAILURE =======
+        if(Random.nextFloat() < config.failureRate){
+            logD {
+                "intercept : Request failed"
+            }
+            throw IOException("Simulated network failure")
+        }
+        //======== JITTER =======
+        val jitterMs = if(config.jitterMs >0){
+            Random.nextLong(-config.jitterMs,config.jitterMs)
+        }else{
+            0L
+        }
+        val delayMs = (config.latencyMs + jitterMs).coerceAtLeast(0)
+        if(delayMs>0){
+            logD {
+                "intercept : Thread going asleep for $delayMs ms..."
+            }
+            Thread.sleep(delayMs)
+        }
+        logD {
+            "intercept : Proceeding with request"
+        }
+        val shouldFail = Random.nextFloat()<config.midwayFailureRate
+        return if(shouldFail){
+            logD {
+                "intercept : Request will fail"
+            }
+            val response = chain.proceed(chain.request())
+            response.newBuilder()
+                .body(
+                    DirtyResponseBody(
+                        failAfterBytes = 20L,
+                        body = response.body!!
+                    )
+                )
+                .build()
+        }else{
+            logD {
+                "intercept : Request will not fail"
+            }
+            chain.proceed(chain.request())
+        }
+
+    }
+}

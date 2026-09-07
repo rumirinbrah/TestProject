@@ -6,8 +6,8 @@ import kotlinx.coroutines.flow.StateFlow
 interface NetworkSimulator {
 
     val isOnline : StateFlow<Boolean>
-    val config : StateFlow<NetworkSimulationConfig>
+    val config : StateFlow<NetworkProfile>
 
-    fun updateConfig(config: NetworkSimulationConfig)
+    fun updateConfig(profile: NetworkProfile)
 
 }

@@ -14,11 +14,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.jetnsync.testeragp9.network_simulator.NetworkCaller
 import com.jetnsync.testeragp9.network_simulator.UIEvents
+import com.jetnsync.testeragp9.network_simulator.presentation.NetworkSimulatorFab
 import com.jetnsync.testeragp9.ui.theme.TesterAGP9Theme
 import kotlinx.coroutines.launch
 
@@ -53,6 +56,13 @@ class MainActivity : ComponentActivity() {
                                         }
                                     }
                                 }
+                            }
+                        )
+                        NetworkSimulatorFab(
+                            Modifier.align(Alignment.BottomEnd)
+                                .padding(8.dp),
+                            onClick = {
+
                             }
                         )
                     }

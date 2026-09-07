@@ -20,35 +20,35 @@ class NetworkSimulatorImpl(
     override val isOnline: StateFlow<Boolean>
         get() = _isOnline.asStateFlow()
 
-    private val _config = MutableStateFlow(NetworkProfile.POOR.config)
+    private val _config = MutableStateFlow(NetworkProfile.POOR)
 
-    override val config: StateFlow<NetworkSimulationConfig>
+    override val config: StateFlow<NetworkProfile>
         get() = _config.asStateFlow()
 
     private var connectivityJob : Job? = null
 
     init {
-        updateConfig(NetworkProfile.VERY_POOR.config)
+        updateConfig(NetworkProfile.VERY_POOR)
     }
 
-    override fun updateConfig(config: NetworkSimulationConfig) {
+    override fun updateConfig(profile: NetworkProfile) {
         logD {
-            "updateConfig : $config"
+            "updateConfig : $profile"
         }
         _config.update {
-            config
+            profile
         }
         connectivityJob?.cancel()
         connectivityJob = when{
             //======== OFFLINE PROFILE =======
-            config.failureRate==1f ->{
+            profile.config.failureRate==1f ->{
                 _isOnline.update { false }
                 null
             }
 
             //======== HAS CYCLE =======
-            config.onlineTimeMs !=null && config.offlineTimeMs !=null -> {
-                doConnectivityCycle(config)
+            profile.config.onlineTimeMs !=null && profile.config.offlineTimeMs !=null -> {
+                doConnectivityCycle(profile.config)
             }
 
             //======== NO CYCLES =======

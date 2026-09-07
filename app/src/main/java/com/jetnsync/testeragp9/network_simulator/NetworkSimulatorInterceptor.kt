@@ -12,7 +12,7 @@ class NetworkSimulatorInterceptor(
 ) : Interceptor{
 
     override fun intercept(chain: Interceptor.Chain): Response {
-        val config = networkSimulator.config.value
+        val config = networkSimulator.config.value.config
 
         //======== OFFLINE =======
         if(!networkSimulator.isOnline.value){

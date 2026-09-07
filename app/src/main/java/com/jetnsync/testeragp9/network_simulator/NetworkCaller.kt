@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jetnsync.testeragp9.network_simulator.presentation.NetworkSimulationSettingsDialog
@@ -22,7 +23,10 @@ import com.jetnsync.testeragp9.network_simulator.retrofit.MealApi
 import com.jetnsync.testeragp9.network_simulator.retrofit.MealRepository
 import com.jetnsync.testeragp9.util.logD
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -55,14 +59,35 @@ object RetrofitCreator {
 sealed interface UIEvents{
     data class Error(val error : String) : UIEvents
 }
+data class NetworkCallerState(
+    val profile : NetworkProfile = NetworkProfile.GOOD
+)
 class NetworkCallerViewModel(
 //    private val mealRepository: MealRepository
 ) : ViewModel() {
     val networkSimulator = NetworkSimulatorImpl(viewModelScope)
     val client = RetrofitCreator.getClient(networkSimulator)
 
+    private val _state = MutableStateFlow(NetworkCallerState())
+    val state = _state.asStateFlow()
+
+
     private val _events = Channel<UIEvents>()
     val events = _events.receiveAsFlow()
+
+    init {
+        observeNetworkProfile()
+    }
+
+    private fun observeNetworkProfile() {
+        viewModelScope.launch {
+            networkSimulator.config.collect {profile->
+                _state.update {
+                    NetworkCallerState(profile)
+                }
+            }
+        }
+    }
 
     fun getCats() {
         viewModelScope.launch {
@@ -84,8 +109,8 @@ class NetworkCallerViewModel(
             }
         }
     }
-    fun changeConfig(config: NetworkSimulationConfig){
-        networkSimulator.updateConfig(config)
+    fun changeConfig(profile: NetworkProfile){
+        networkSimulator.updateConfig(profile)
     }
 }
 
@@ -97,6 +122,7 @@ fun NetworkCaller(
 ) {
     val viewModel = viewModel<NetworkCallerViewModel>()
     val events = viewModel.events
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
     var dialogVisible by remember {
         mutableStateOf(false)
@@ -134,11 +160,11 @@ fun NetworkCaller(
             onDismiss = {
                 dialogVisible = false
             },
-            onConfigChange = {
+            onProfileChange = {
                 dialogVisible = false
                 viewModel.changeConfig(it)
             },
-            currentProfile = NetworkProfile.GOOD
+            currentProfile = state.profile
         )
     }
 }

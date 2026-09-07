@@ -29,7 +29,7 @@ fun NetworkSimulatorFab(
                     onClick()
                 }
             )
-            .padding(4.dp)
+            .padding(8.dp)
     ){
         Icon(
             painter = painterResource(R.drawable.outline_planet_24),

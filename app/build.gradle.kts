@@ -1,3 +1,4 @@
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -37,7 +38,11 @@ android {
         compose = true
     }
 }
-
+kotlin {
+    compilerOptions{
+        freeCompilerArgs.add("-Xcontext-parameters")
+    }
+}
 dependencies {
 
     //lifecycle

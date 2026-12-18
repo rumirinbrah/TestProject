@@ -1,6 +1,7 @@
 package com.jetnsync.testeragp9
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -19,10 +20,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.jetnsync.testeragp9.animation.FlipAnimation
 import com.jetnsync.testeragp9.network_simulator.NetworkCaller
 import com.jetnsync.testeragp9.network_simulator.UIEvents
 import com.jetnsync.testeragp9.network_simulator.presentation.NetworkSimulatorFab
+import com.jetnsync.testeragp9.network_simulator.presentation.components.rememberNetworkSimulator
 import com.jetnsync.testeragp9.ui.theme.TesterAGP9Theme
+import com.jetnsync.testeragp9.ultra_ship.presentation.SduiScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -36,6 +40,8 @@ class MainActivity : ComponentActivity() {
                 }
                 val scope = rememberCoroutineScope()
                 val context = LocalContext.current
+                val state = rememberNetworkSimulator()
+
                 Scaffold(
                     modifier = Modifier.fillMaxSize() ,
                     snackbarHost = {
@@ -47,24 +53,30 @@ class MainActivity : ComponentActivity() {
                             .fillMaxSize()
                             .padding(innerPadding)
                     ) {
-                        NetworkCaller(
-                            onEvent = {
-                                when (it) {
-                                    is UIEvents.Error -> {
-                                        scope.launch {
-                                            snackbar.showSnackbar(it.error)
-                                        }
-                                    }
-                                }
-                            }
-                        )
-                        NetworkSimulatorFab(
-                            Modifier.align(Alignment.BottomEnd)
-                                .padding(8.dp),
-                            onClick = {
-
-                            }
-                        )
+//                        NetworkCaller(
+//                            simulatorState = state,
+//                            onEvent = {
+//                                when (it) {
+//                                    is UIEvents.Error -> {
+//                                        scope.launch {
+//                                            snackbar.showSnackbar(it.error)
+//                                        }
+//                                    }
+//                                }
+//                            }
+//                        )
+//                        NetworkSimulatorFab(
+//                            Modifier.align(Alignment.BottomEnd)
+//                                .padding(8.dp),
+//                            onClick = {
+//                                state.launch()
+//                            }
+//                        )
+                        SduiScreen(
+                            schema = ""
+                        ) {
+                            Toast.makeText(context , "Action : $it!" , Toast.LENGTH_SHORT).show()
+                        }
                     }
                 }
             }

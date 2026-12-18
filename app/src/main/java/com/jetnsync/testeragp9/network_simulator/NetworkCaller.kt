@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jetnsync.testeragp9.network_simulator.presentation.NetworkSimulationSettingsDialog
+import com.jetnsync.testeragp9.network_simulator.presentation.components.NetworkSimulatorState
 import com.jetnsync.testeragp9.network_simulator.retrofit.MealApi
 import com.jetnsync.testeragp9.network_simulator.retrofit.MealRepository
 import com.jetnsync.testeragp9.util.logD
@@ -47,7 +48,8 @@ object RetrofitCreator {
         }
         val client = OkHttpClient()
         val clientBuilder =
-            client.newBuilder().addInterceptor(NetworkSimulatorInterceptor(networkSimulator))
+            client.newBuilder()
+                .addInterceptor(NetworkSimulatorInterceptor(networkSimulator))
 
         this.client = Retrofit.Builder().baseUrl("https://www.themealdb.com/api/json/v1/1/")
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
@@ -118,6 +120,7 @@ class NetworkCallerViewModel(
 @Composable
 fun NetworkCaller(
     modifier: Modifier = Modifier,
+    simulatorState: NetworkSimulatorState,
     onEvent : (event : UIEvents)->Unit
 ) {
     val viewModel = viewModel<NetworkCallerViewModel>()
@@ -146,22 +149,14 @@ fun NetworkCaller(
             }) {
             Text("Load")
         }
-
-        Button(
-            onClick = {
-                dialogVisible = true
-            }) {
-            Text("Change config")
-        }
-
     }
-    if(dialogVisible){
+    if(simulatorState.simulatorDialogVisible){
         NetworkSimulationSettingsDialog(
             onDismiss = {
-                dialogVisible = false
+                simulatorState.dismiss()
             },
             onProfileChange = {
-                dialogVisible = false
+                simulatorState.dismiss()
                 viewModel.changeConfig(it)
             },
             currentProfile = state.profile

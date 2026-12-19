@@ -1,4 +1,4 @@
-package com.jetnsync.testeragp9.ultra_ship.presentation
+package com.jetnsync.testeragp9.ultra_ship.presentation.renderer
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -6,62 +6,42 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jetnsync.testeragp9.ultra_ship.domain.ColumnLayoutModel
-import com.jetnsync.testeragp9.ultra_ship.domain.RemoteComponentModel
+import com.jetnsync.testeragp9.ultra_ship.presentation.ButtonWidgetModel
+import com.jetnsync.testeragp9.ultra_ship.presentation.LocalUltraShipState
+import com.jetnsync.testeragp9.ultra_ship.presentation.TextWidgetModel
 import com.jetnsync.testeragp9.ultra_ship.presentation.ui_models.ServerUiModel
 import com.jetnsync.testeragp9.ultra_ship.presentation.util.applyWidgetConfig
+import com.jetnsync.testeragp9.ultra_ship.presentation.util.colDynamicScroll
+import com.jetnsync.testeragp9.ultra_ship.presentation.util.debugBorder
 import com.jetnsync.testeragp9.ultra_ship.presentation.util.dynamicClickable
 import com.jetnsync.testeragp9.ultra_ship.presentation.util.toFontWeight
+import com.jetnsync.testeragp9.ultra_ship.util.UltraShipLogger
+
 
 @Composable
-fun SduiRenderer(
-    component: RemoteComponentModel ,
-    onAction: (action: String) -> Unit
-) {
-    when (component) {
-        is ColumnLayoutModel -> {
-            RenderColumn(
-                model = component ,
-                onAction = onAction
-            )
-        }
-
-        is TextWidgetModel -> {
-            RenderText(
-                component,
-                onAction = onAction
-            )
-        }
-
-        is ButtonWidgetModel -> {
-            RenderButton(
-                component,
-                onAction = onAction
-            )
-        }
-    }
-}
-
-@Composable
-private fun RenderColumn(
+internal fun RenderColumn(
     model: ColumnLayoutModel ,
     onAction: (action: String) -> Unit
 ) {
+    LaunchedEffect(Unit) {
+        UltraShipLogger.logColumn{
+            "ColumnL ${model.id} : ${model.action}"
+        }
+    }
     Column(
         Modifier
             .fillMaxWidth()
+            .debugBorder(LocalUltraShipState.current.debugMode)
             .padding(model.config.padding.dp)
             .dynamicClickable(
                 model ,
@@ -79,16 +59,15 @@ private fun RenderColumn(
 }
 
 @Composable
-private fun RenderText(
-    model : TextWidgetModel,
+internal fun RenderText(
+    model : TextWidgetModel ,
     onAction: (action: String) -> Unit
 ) {
-//    val textConfig = remember() {
-//        model.textWidgetModel
-//    }
     val textConfig = model.textWidgetModel
     LaunchedEffect(Unit) {
-        println("text component ${model.textWidgetModel}")
+        UltraShipLogger.logText{
+            "TextW ${model.id} : ${model.action}"
+        }
     }
     Text(
         modifier = Modifier
@@ -104,14 +83,16 @@ private fun RenderText(
     )
 }
 @Composable
-private fun RenderButton(
-    model : ButtonWidgetModel,
+internal fun RenderButton(
+    model : ButtonWidgetModel ,
     onAction: (action: String) -> Unit
 ) {
     val buttonConfig = model.buttonWidgetConfig
-//    LaunchedEffect(Unit) {
-//        println("button component ${model.buttonWidgetConfig}")
-//    }
+    LaunchedEffect(Unit) {
+        UltraShipLogger.logButton{
+            "ButtonW ${model.id} : ${model.action}"
+        }
+    }
     Button(
         modifier = Modifier
             .applyWidgetConfig(model.config)
@@ -134,7 +115,7 @@ private fun RenderButton(
 }
 
 @Composable
-fun ServerUiModel.DrawParent(
+internal fun ServerUiModel.DrawParent(
     content : @Composable ()->Unit
 ) {
     Box(
@@ -143,8 +124,11 @@ fun ServerUiModel.DrawParent(
         when(type.lowercase()){
             "col"->{
                 Column(
-                    Modifier.fillMaxSize()
-                        .background(Color.White)
+                    Modifier
+                        .fillMaxSize()
+                        .colDynamicScroll(scrollEnabled)
+                        .background(color)
+                        .debugBorder(LocalUltraShipState.current.debugMode)
                         .padding(padding.dp)
                 ) {
                     content()

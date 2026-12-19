@@ -19,11 +19,16 @@ val json = Json {
 }
 im not gonna make any api calls, just gonna simulate server response locally, so will build a string & try to parse it
  */
-
+/**
+ * @param type - the parent container, col supported for now
+ * @author zyzz
+*/
 @Serializable
 data class ServerUiModelDto(
     val type : String,
     val id : Int,
+    val color : String,
+    val scrollEnabled : Boolean = false,
     val padding : Int,
     val children : List<RemoteComponentDto>
 )

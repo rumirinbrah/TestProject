@@ -120,6 +120,7 @@ val response3 = """
 {
   "type": "col",
   "id": 1,
+  "color" : "#ffffff"
   "padding": 24,
   "children": [
     {
@@ -246,7 +247,6 @@ class SduiViewModel : ViewModel() {
                 Log.e("SduiViewModel" , "setSchema: failed to get schema" , )
             }
             val mapped = decoded?.toUiModel()
-            println("mapped ui $mapped")
             _state.update { mapped }
         }
     }

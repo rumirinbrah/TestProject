@@ -21,6 +21,7 @@ fun ServerUiModelDto.toUiModel() : ServerUiModel{
     return ServerUiModel(
         type = this.type,
         id = this.id,
+        color = color.toColor(),
         padding = padding,
         children = children.map {
             it.toRemoteComponent()

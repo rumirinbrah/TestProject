@@ -26,6 +26,7 @@ import com.jetnsync.testeragp9.network_simulator.UIEvents
 import com.jetnsync.testeragp9.network_simulator.presentation.NetworkSimulatorFab
 import com.jetnsync.testeragp9.network_simulator.presentation.components.rememberNetworkSimulator
 import com.jetnsync.testeragp9.ui.theme.TesterAGP9Theme
+import com.jetnsync.testeragp9.ultra_ship.api.rememberUltraShipState
 import com.jetnsync.testeragp9.ultra_ship.presentation.SduiScreen
 import kotlinx.coroutines.launch
 
@@ -73,7 +74,8 @@ class MainActivity : ComponentActivity() {
 //                            }
 //                        )
                         SduiScreen(
-                            schema = ""
+                            schema = "",
+                            ultraShipState = rememberUltraShipState(true)
                         ) {
                             Toast.makeText(context , "Action : $it!" , Toast.LENGTH_SHORT).show()
                         }

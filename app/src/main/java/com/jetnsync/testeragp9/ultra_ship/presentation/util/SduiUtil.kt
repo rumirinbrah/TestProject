@@ -1,10 +1,14 @@
 package com.jetnsync.testeragp9.ultra_ship.presentation.util
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -29,6 +33,25 @@ fun Modifier.dynamicClickable(model : RemoteComponentModel , onAction :(String)-
         this
     }
 }
+@Stable
+@Composable
+fun Modifier.colDynamicScroll(enabled : Boolean) : Modifier{
+    return if(enabled){
+        this.verticalScroll(rememberScrollState())
+    }else{
+        this
+    }
+}
+
+@Stable
+internal fun Modifier.debugBorder(debug : Boolean) : Modifier{
+    return if(debug){
+        this.border(1.dp,Color.Black)
+    }else{
+        this
+    }
+}
+
 @ExperimentalContracts
 fun actionExists(action : String?): Boolean{
     contract {

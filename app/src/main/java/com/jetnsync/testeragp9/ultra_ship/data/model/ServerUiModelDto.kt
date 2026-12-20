@@ -10,28 +10,27 @@ val json = Json {
     ignoreUnknownKeys = true
 }
  */
-// https://chatgpt.com/share/6b21719f-5f7c-83ee-be50-c89d3fbcf171
-/*
-also, where am I supposed to add this?
-val json = Json {
-    classDiscriminator = "type"
-    ignoreUnknownKeys = true
-}
-im not gonna make any api calls, just gonna simulate server response locally, so will build a string & try to parse it
- */
 /**
  * @param type - the parent container, col supported for now
  * @author zyzz
 */
 @Serializable
 data class ServerUiModelDto(
-    val type : String,
-    val id : Int,
-    val color : String,
-    val scrollEnabled : Boolean = false,
-    val padding : Int,
+    val type : String ,
+    val id : Int ,
+    val color : String ,
+    val scrollEnabled : Boolean = false ,
+    val padding : PaddingValuesDto = PaddingValuesDto() ,
     val children : List<RemoteComponentDto>
 )
+@Serializable
+data class PaddingValuesDto(
+    val top : Int = 0,
+    val bottom : Int = 0,
+    val start: Int = 0,
+    val end : Int = 0,
+)
+
 @Serializable
 sealed interface RemoteComponentDto {
     val id: Int
@@ -46,12 +45,13 @@ data class TextWidgetDto(
     override val id: Int,
     val h : Int,
     val w : Int,
-    val p : Int,
+    val p : PaddingValuesDto = PaddingValuesDto() ,
     val text : String,
     val color : String,
     val fontWeight : String,
     val fontSize : Int
 ) : RemoteComponentDto
+// button -> weight 1f ; button -> wt 1f (fill = false)
 
 enum class TextFontWeightDto{
     BOLD,
@@ -67,7 +67,7 @@ data class ButtonWidgetDto(
     override val id: Int,
     val h : Int,
     val w : Int,
-    val p : Int,
+    val p : PaddingValuesDto = PaddingValuesDto() ,
     val text : String,
     val contentColor : String,
     val fontWeight : String? = null,
@@ -84,6 +84,7 @@ data class ColumnLayoutDto(
     val weight: Float ,
     val alignment: Int ,
     val arrangement: Int ,
-    val padding: Int,
+    val padding: PaddingValuesDto = PaddingValuesDto() ,
+    val color : String? = null,
     val children: List<RemoteComponentDto> = emptyList() ,
 ) : RemoteComponentDto

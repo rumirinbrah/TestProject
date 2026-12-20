@@ -1,20 +1,24 @@
 package com.jetnsync.testeragp9.ultra_ship.presentation.util
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.unit.dp
 import com.jetnsync.testeragp9.ultra_ship.data.model.ButtonWidgetDto
 import com.jetnsync.testeragp9.ultra_ship.data.model.ColumnLayoutDto
+import com.jetnsync.testeragp9.ultra_ship.data.model.PaddingValuesDto
 import com.jetnsync.testeragp9.ultra_ship.data.model.RemoteComponentDto
 import com.jetnsync.testeragp9.ultra_ship.data.model.ServerUiModelDto
 import com.jetnsync.testeragp9.ultra_ship.data.model.TextWidgetDto
-import com.jetnsync.testeragp9.ultra_ship.domain.ColumnConfig
-import com.jetnsync.testeragp9.ultra_ship.domain.ColumnLayoutAlignment
-import com.jetnsync.testeragp9.ultra_ship.domain.ColumnLayoutArrangement
-import com.jetnsync.testeragp9.ultra_ship.domain.ColumnLayoutModel
+import com.jetnsync.testeragp9.ultra_ship.domain.LayoutConfig
 import com.jetnsync.testeragp9.ultra_ship.domain.RemoteComponentModel
 import com.jetnsync.testeragp9.ultra_ship.domain.WidgetConfig
 import com.jetnsync.testeragp9.ultra_ship.presentation.ButtonWidgetConfig
 import com.jetnsync.testeragp9.ultra_ship.presentation.ButtonWidgetModel
 import com.jetnsync.testeragp9.ultra_ship.presentation.TextWidgetConfig
 import com.jetnsync.testeragp9.ultra_ship.presentation.TextWidgetModel
+import com.jetnsync.testeragp9.ultra_ship.presentation.layout_models.ColumnConfig
+import com.jetnsync.testeragp9.ultra_ship.presentation.layout_models.ColumnLayoutAlignment
+import com.jetnsync.testeragp9.ultra_ship.presentation.layout_models.ColumnLayoutArrangement
+import com.jetnsync.testeragp9.ultra_ship.presentation.layout_models.ColumnLayoutModel
 import com.jetnsync.testeragp9.ultra_ship.presentation.ui_models.ServerUiModel
 
 fun ServerUiModelDto.toUiModel() : ServerUiModel{
@@ -22,7 +26,7 @@ fun ServerUiModelDto.toUiModel() : ServerUiModel{
         type = this.type,
         id = this.id,
         color = color.toColor(),
-        padding = padding,
+        padding = padding.toPaddingValues(),
         children = children.map {
             it.toRemoteComponent()
         }
@@ -32,12 +36,15 @@ fun RemoteComponentDto.toRemoteComponent() : RemoteComponentModel{
     return when(this){
         is ColumnLayoutDto -> {
             ColumnLayoutModel(
-                config = ColumnConfig(
-                    weight = weight ,
+                columnConfig = ColumnConfig(
+                    layoutConfig = LayoutConfig(
+                        weight = weight ,
+                        padding = padding.toPaddingValues() ,
+                        color = color?.toColor() ,
+                        children = children.map { it.toRemoteComponent() },
+                    ),
                     alignment = alignment.toColumnAlignment() ,
                     arrangement = arrangement.toColumnArrangement() ,
-                    padding = padding ,
-                    children = children.map { it.toRemoteComponent() }
                 ) ,
                 itemId = id ,
                 itemAction = action
@@ -45,7 +52,6 @@ fun RemoteComponentDto.toRemoteComponent() : RemoteComponentModel{
         }
 
         is TextWidgetDto -> {
-            println("in mapping layer, action is $action")
             TextWidgetModel(
                 itemId = id ,
                 itemAction = action ,
@@ -53,7 +59,7 @@ fun RemoteComponentDto.toRemoteComponent() : RemoteComponentModel{
                     widgetConfig = WidgetConfig(
                         h = h ,
                         w = w ,
-                        p = p ,
+                        p = p.toPaddingValues() ,
                     ) ,
                     text = text ,
                     color = color.toColor() ,
@@ -69,7 +75,7 @@ fun RemoteComponentDto.toRemoteComponent() : RemoteComponentModel{
                     widgetConfig = WidgetConfig(
                         h = h ,
                         w = w ,
-                        p = p ,
+                        p = p.toPaddingValues() ,
                     ) ,
                     text = text ,
                     contentColor = contentColor.toColor() ,
@@ -84,7 +90,7 @@ fun RemoteComponentDto.toRemoteComponent() : RemoteComponentModel{
     }
 }
 
-private fun Int.toColumnArrangement() : ColumnLayoutArrangement{
+private fun Int.toColumnArrangement() : ColumnLayoutArrangement {
     return try {
         ColumnLayoutArrangement.entries.first {
             it.id == this
@@ -93,7 +99,7 @@ private fun Int.toColumnArrangement() : ColumnLayoutArrangement{
         ColumnLayoutArrangement.CenterVertically
     }
 }
-private fun Int.toColumnAlignment() : ColumnLayoutAlignment{
+private fun Int.toColumnAlignment() : ColumnLayoutAlignment {
     return try {
         ColumnLayoutAlignment.entries.first {
             it.id == this
@@ -101,4 +107,12 @@ private fun Int.toColumnAlignment() : ColumnLayoutAlignment{
     } catch (e: NoSuchElementException) {
         ColumnLayoutAlignment.CenterHorizontally
     }
+}
+private fun PaddingValuesDto.toPaddingValues() : PaddingValues{
+    return PaddingValues(
+        start = start.dp,
+        end = end.dp,
+        top = top.dp,
+        bottom = bottom.dp
+    )
 }

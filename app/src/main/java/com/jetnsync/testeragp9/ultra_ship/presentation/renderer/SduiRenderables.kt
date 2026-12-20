@@ -13,13 +13,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.jetnsync.testeragp9.ultra_ship.domain.ColumnLayoutModel
 import com.jetnsync.testeragp9.ultra_ship.presentation.ButtonWidgetModel
 import com.jetnsync.testeragp9.ultra_ship.presentation.LocalUltraShipState
 import com.jetnsync.testeragp9.ultra_ship.presentation.TextWidgetModel
+import com.jetnsync.testeragp9.ultra_ship.presentation.layout_models.ColumnLayoutModel
 import com.jetnsync.testeragp9.ultra_ship.presentation.ui_models.ServerUiModel
+import com.jetnsync.testeragp9.ultra_ship.presentation.util.applyLayoutConfig
 import com.jetnsync.testeragp9.ultra_ship.presentation.util.applyWidgetConfig
 import com.jetnsync.testeragp9.ultra_ship.presentation.util.colDynamicScroll
 import com.jetnsync.testeragp9.ultra_ship.presentation.util.debugBorder
@@ -38,11 +38,11 @@ internal fun RenderColumn(
             "ColumnL ${model.id} : ${model.action}"
         }
     }
+    val config = model.config
     Column(
         Modifier
             .fillMaxWidth()
-            .debugBorder(LocalUltraShipState.current.debugMode)
-            .padding(model.config.padding.dp)
+            .applyLayoutConfig(config, LocalUltraShipState.current.debugMode)
             .dynamicClickable(
                 model ,
                 onAction = onAction
@@ -50,7 +50,7 @@ internal fun RenderColumn(
         horizontalAlignment = model.alignment(),
         verticalArrangement = model.arrangement()
     ) {
-        model.config.children.onEach {c->
+        config.children.onEach {c->
             SduiRenderer(c) {
                 onAction(it)
             }
@@ -129,7 +129,7 @@ internal fun ServerUiModel.DrawParent(
                         .colDynamicScroll(scrollEnabled)
                         .background(color)
                         .debugBorder(LocalUltraShipState.current.debugMode)
-                        .padding(padding.dp)
+                        .padding(padding)
                 ) {
                     content()
                 }

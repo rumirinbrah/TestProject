@@ -1,5 +1,6 @@
 package com.jetnsync.testeragp9.ultra_ship.presentation.util
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.height
@@ -19,6 +20,7 @@ import com.jetnsync.testeragp9.ultra_ship.domain.WidgetConfig
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.contract
 import androidx.core.graphics.toColorInt
+import com.jetnsync.testeragp9.ultra_ship.domain.LayoutConfig
 
 @OptIn(ExperimentalContracts::class)
 fun Modifier.dynamicClickable(model : RemoteComponentModel , onAction :(String)->Unit) : Modifier{
@@ -64,7 +66,7 @@ fun actionExists(action : String?): Boolean{
 
 fun Modifier.applyWidgetConfig(config: WidgetConfig): Modifier{
     return this
-        .padding(config.p.dp)
+        .padding(config.p)
         .applyWidgetHeightIfExists(config.h)
         .applyWidgetWidthIfExists(config.w)
 }
@@ -82,6 +84,22 @@ private fun Modifier.applyWidgetWidthIfExists(w : Int): Modifier{
         this.width(w.dp)
     }
 }
+
+@Stable
+fun Modifier.applyLayoutConfig(config: LayoutConfig , debug : Boolean = false) : Modifier{
+    return this
+        .backgroundIfExists(config.color)
+        .debugBorder(debug)
+        .padding(config.padding)
+}
+private fun Modifier.backgroundIfExists(color: Color?) : Modifier{
+    return if(color!=null){
+        this.background(color)
+    }else{
+        this
+    }
+}
+
 fun String.toColor(default : Color = Color.Black) : Color{
     return try{
         val extractedColor = Color(this.toColorInt())

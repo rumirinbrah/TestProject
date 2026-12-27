@@ -51,6 +51,7 @@ object RetrofitCreator {
         val clientBuilder =
             client.newBuilder()
                 .addInterceptor(NetworkSimulatorInterceptor(networkSimulator))
+                .addNetworkInterceptor(ThrottlingInterceptor(networkSimulator))
 
         this.client = Retrofit.Builder().baseUrl("https://www.themealdb.com/api/json/v1/1/")
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))

@@ -54,31 +54,31 @@ class MainActivity : ComponentActivity() {
                             .fillMaxSize()
                             .padding(innerPadding)
                     ) {
-//                        NetworkCaller(
-//                            simulatorState = state,
-//                            onEvent = {
-//                                when (it) {
-//                                    is UIEvents.Error -> {
-//                                        scope.launch {
-//                                            snackbar.showSnackbar(it.error)
-//                                        }
-//                                    }
-//                                }
-//                            }
-//                        )
-//                        NetworkSimulatorFab(
-//                            Modifier.align(Alignment.BottomEnd)
-//                                .padding(8.dp),
-//                            onClick = {
-//                                state.launch()
-//                            }
-//                        )
-                        SduiScreen(
-                            schema = "",
-                            ultraShipState = rememberUltraShipState(true)
-                        ) {
-                            Toast.makeText(context , "Action : $it!" , Toast.LENGTH_SHORT).show()
-                        }
+                        NetworkCaller(
+                            simulatorState = state,
+                            onEvent = {
+                                when (it) {
+                                    is UIEvents.Error -> {
+                                        scope.launch {
+                                            snackbar.showSnackbar(it.error)
+                                        }
+                                    }
+                                }
+                            }
+                        )
+                        NetworkSimulatorFab(
+                            Modifier.align(Alignment.BottomEnd)
+                                .padding(8.dp),
+                            onClick = {
+                                state.launch()
+                            }
+                        )
+//                        SduiScreen(
+//                            schema = "",
+//                            ultraShipState = rememberUltraShipState(true)
+//                        ) {
+//                            Toast.makeText(context , "Action : $it!" , Toast.LENGTH_SHORT).show()
+//                        }
                     }
                 }
             }

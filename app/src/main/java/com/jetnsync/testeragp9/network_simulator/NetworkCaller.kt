@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jetnsync.testeragp9.network_simulator.presentation.NetworkSimulationSettingsDialog
+import com.jetnsync.testeragp9.network_simulator.presentation.NetworkSimulationSettingsDialogV2
 import com.jetnsync.testeragp9.network_simulator.presentation.components.NetworkSimulatorState
 import com.jetnsync.testeragp9.network_simulator.retrofit.MealApi
 import com.jetnsync.testeragp9.network_simulator.retrofit.MealRepository
@@ -151,7 +152,7 @@ fun NetworkCaller(
         }
     }
     if(simulatorState.simulatorDialogVisible){
-        NetworkSimulationSettingsDialog(
+        NetworkSimulationSettingsDialogV2(
             onDismiss = {
                 simulatorState.dismiss()
             },

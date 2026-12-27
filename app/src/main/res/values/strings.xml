@@ -1,3 +1,27 @@
 <resources>
     <string name="app_name">TesterAGP9</string>
+
+    <string name="network_simulator_title">Network Simulator</string>
+    <string name="network_simulator_subtitle">Configure network emulation profiles</string>
+    <string name="network_simulator_active">ACTIVE</string>
+    <string name="network_simulator_close">Close</string>
+    <string name="network_simulator_presets">Simulation presets</string>
+    <string name="network_simulator_properties">Selected config properties</string>
+    <string name="network_simulator_cancel">Cancel</string>
+    <string name="network_simulator_apply">Apply Config</string>
+
+    <string name="network_profile_good">Stable connection / Minimal latency</string>
+    <string name="network_profile_decent">Moderate 3G / Low latency</string>
+    <string name="network_profile_poor">Unstable 2G / Elevated jitter</string>
+    <string name="network_profile_very_poor">Severe degradation, high packet loss</string>
+    <string name="network_profile_offline">Airplane mode / 100% loss</string>
+
+    <string name="network_property_latency">Latency</string>
+    <string name="network_property_jitter">Jitter</string>
+    <string name="network_property_failure_rate">Failure Rate</string>
+    <string name="network_property_midway_failure">Midway Failure</string>
+    <string name="network_property_online_time">Online Time</string>
+    <string name="network_property_offline_time">Offline Time</string>
+    <string name="network_unit_ms">ms</string>
+    <string name="network_unit_sec">sec</string>
 </resources>

@@ -1,17 +1,19 @@
 package com.jetnsync.testeragp9.network_simulator
 
 import com.jetnsync.testeragp9.network_simulator.throttle.BandwidthLimiter
+import com.jetnsync.testeragp9.network_simulator.worms.ThrottledRequestBody
 import com.jetnsync.testeragp9.network_simulator.worms.ThrottledResponseBody
 import com.jetnsync.testeragp9.util.logD
 import okhttp3.Interceptor
+import okhttp3.Request
 import okhttp3.Response
 
 /**
- * Caps the download speed of responses according to the current profile.
+ * Caps the upload and download speed according to the current profile.
  *
  * Register it with `addNetworkInterceptor`, so that the compressed bytes are counted, as they
- * would be on a real link. One instance holds one limiter, so all requests of a client share
- * the speed.
+ * would be on a real link. One instance holds one limiter per direction, so all requests of a
+ * client share the speed.
  *
  * @author zyzz
  */
@@ -20,9 +22,10 @@ class ThrottlingInterceptor(
 ) : Interceptor {
 
     private val downloadLimiter = BandwidthLimiter()
+    private val uploadLimiter = BandwidthLimiter()
 
     override fun intercept(chain : Interceptor.Chain) : Response {
-        val response = chain.proceed(chain.request())
+        val response = chain.proceed(throttleUpload(chain))
         val body = response.body ?: return response
 
         logD {
@@ -38,6 +41,32 @@ class ThrottlingInterceptor(
                 )
             )
             .build()
+    }
+
+    private fun throttleUpload(chain : Interceptor.Chain) : Request {
+        val request = chain.request()
+        val body = request.body ?: return request
+        // Duplex bodies are written while the response is read, so they are left alone.
+        if (body.isDuplex()) return request
+
+        logD {
+            "intercept : Upload capped at ${currentUploadKbps() ?: "unlimited"} kbps"
+        }
+        return request.newBuilder()
+            .method(
+                request.method ,
+                ThrottledRequestBody(
+                    body = body ,
+                    limiter = uploadLimiter ,
+                    uploadKbps = ::currentUploadKbps ,
+                    call = chain.call()
+                )
+            )
+            .build()
+    }
+
+    private fun currentUploadKbps() : Int? {
+        return networkSimulator.config.value.config.uploadKbps
     }
 
     private fun currentDownloadKbps() : Int? {

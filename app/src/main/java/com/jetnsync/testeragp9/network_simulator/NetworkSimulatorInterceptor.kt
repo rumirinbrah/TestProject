@@ -44,7 +44,7 @@ class NetworkSimulatorInterceptor(
             logD {
                 "intercept : Request will time out after $timeoutMs ms"
             }
-            Thread.sleep(timeoutMs.toLong())
+            sleepWithCancellationGuard(chain, timeoutMs.toLong())
             throw SocketTimeoutException("Simulated timeout")
         }
 
@@ -52,11 +52,13 @@ class NetworkSimulatorInterceptor(
             logD {
                 "intercept : Thread going asleep for $delayMs ms..."
             }
-            Thread.sleep(delayMs)
+            sleepWithCancellationGuard(chain,delayMs)
         }
         logD {
             "intercept : Proceeding with request"
         }
+
+        //======== FAILURE =======
         val shouldFail = Random.nextFloat() < config.midwayFailureRate
         return if (shouldFail) {
             logD {
@@ -80,3 +82,23 @@ class NetworkSimulatorInterceptor(
 
     }
 }
+
+/**
+ * Consume the delay while ensuring cancellations are handled
+ * @author zyzz
+*/
+private fun sleepWithCancellationGuard(
+    chain: Interceptor.Chain ,
+    delayMs: Long
+) {
+    var remainingMs = delayMs
+    while(remainingMs>0){
+        if(chain.call().isCanceled()){
+            throw IOException("Network call has been cancelled")
+        }
+        val toConsumeMs= minOf(remainingMs,100)
+        Thread.sleep(toConsumeMs)
+        remainingMs -= toConsumeMs
+    }
+}
+

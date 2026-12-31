@@ -1,10 +1,11 @@
-package com.jetnsync.testeragp9.network_simulator
+package com.jetnsync.testeragp9.network_simulator.interceptors
 
+import com.jetnsync.testeragp9.network_simulator.api.NetworkSimulator
+import com.jetnsync.testeragp9.network_simulator.util.sleepWithCancellationGuard
 import com.jetnsync.testeragp9.network_simulator.worms.DirtyResponseBody
 import com.jetnsync.testeragp9.util.logD
 import okhttp3.Interceptor
 import okhttp3.Response
-import okio.IOException
 import java.net.SocketTimeoutException
 import kotlin.random.Random
 
@@ -20,19 +21,19 @@ class NetworkSimulatorInterceptor(
             logD {
                 "intercept : Device offline"
             }
-            throw IOException("Simulated network unavailable")
+            throw okio.IOException("Simulated network unavailable")
         }
 
         //======== FAILURE =======
-        if (Random.nextFloat() < config.failureRate) {
+        if (Random.Default.nextFloat() < config.failureRate) {
             logD {
                 "intercept : Request failed"
             }
-            throw IOException("Simulated network failure")
+            throw okio.IOException("Simulated network failure")
         }
         //======== JITTER =======
         val jitterMs = if (config.jitterMs > 0) {
-            Random.nextLong(-config.jitterMs , config.jitterMs)
+            Random.Default.nextLong(-config.jitterMs , config.jitterMs)
         } else {
             0L
         }
@@ -58,8 +59,8 @@ class NetworkSimulatorInterceptor(
             "intercept : Proceeding with request"
         }
 
-        //======== FAILURE =======
-        val shouldFail = Random.nextFloat() < config.midwayFailureRate
+        //======== FAILURE 20B wala =======
+        val shouldFail = Random.Default.nextFloat() < config.midwayFailureRate
         return if (shouldFail) {
             logD {
                 "intercept : Request will fail"

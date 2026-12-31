@@ -1,4 +1,4 @@
-package com.jetnsync.testeragp9.network_simulator
+package com.jetnsync.testeragp9.network_simulator.util
 
 import okhttp3.Call
 import java.io.IOException

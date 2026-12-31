@@ -14,6 +14,7 @@ import com.jetnsync.testeragp9.network_simulator.presentation.theme.NetworkSimul
 
 /**
  * Pill shaped status label.
+ * Active/inactive
  *
  * @author zyzz
  */

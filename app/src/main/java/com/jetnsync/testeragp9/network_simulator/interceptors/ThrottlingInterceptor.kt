@@ -1,5 +1,6 @@
-package com.jetnsync.testeragp9.network_simulator
+package com.jetnsync.testeragp9.network_simulator.interceptors
 
+import com.jetnsync.testeragp9.network_simulator.api.NetworkSimulator
 import com.jetnsync.testeragp9.network_simulator.throttle.BandwidthLimiter
 import com.jetnsync.testeragp9.network_simulator.worms.ThrottledRequestBody
 import com.jetnsync.testeragp9.network_simulator.worms.ThrottledResponseBody

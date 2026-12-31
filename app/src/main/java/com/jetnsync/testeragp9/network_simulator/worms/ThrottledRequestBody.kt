@@ -1,6 +1,6 @@
 package com.jetnsync.testeragp9.network_simulator.worms
 
-import com.jetnsync.testeragp9.network_simulator.sleepWithCancellationGuard
+import com.jetnsync.testeragp9.network_simulator.util.sleepWithCancellationGuard
 import com.jetnsync.testeragp9.network_simulator.throttle.BandwidthLimiter
 import okhttp3.Call
 import okhttp3.MediaType

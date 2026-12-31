@@ -18,8 +18,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.jetnsync.testeragp9.network_simulator.api.NetworkSimulator
+import com.jetnsync.testeragp9.network_simulator.interceptors.NetworkSimulatorInterceptor
+import com.jetnsync.testeragp9.network_simulator.interceptors.ThrottlingInterceptor
 import com.jetnsync.testeragp9.network_simulator.presentation.NetworkSimulationSettingsDialogV2
-import com.jetnsync.testeragp9.network_simulator.presentation.components.NetworkSimulatorState
+import com.jetnsync.testeragp9.network_simulator.api.NetworkSimulatorState
 import com.jetnsync.testeragp9.network_simulator.retrofit.MealApi
 import com.jetnsync.testeragp9.network_simulator.retrofit.MealRepository
 import com.jetnsync.testeragp9.util.logD

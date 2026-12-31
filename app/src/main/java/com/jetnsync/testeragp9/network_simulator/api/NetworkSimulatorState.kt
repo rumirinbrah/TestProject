@@ -1,4 +1,4 @@
-package com.jetnsync.testeragp9.network_simulator.presentation.components
+package com.jetnsync.testeragp9.network_simulator.api
 
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
@@ -7,7 +7,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.setValue
 import com.jetnsync.testeragp9.network_simulator.NetworkProfile
-import com.jetnsync.testeragp9.network_simulator.NetworkSimulator
 
 @Stable
 class NetworkSimulatorState(

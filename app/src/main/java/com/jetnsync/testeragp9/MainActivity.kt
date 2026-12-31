@@ -1,7 +1,6 @@
 package com.jetnsync.testeragp9
 
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -20,14 +19,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.jetnsync.testeragp9.animation.FlipAnimation
 import com.jetnsync.testeragp9.network_simulator.NetworkCaller
 import com.jetnsync.testeragp9.network_simulator.UIEvents
 import com.jetnsync.testeragp9.network_simulator.presentation.NetworkSimulatorFab
-import com.jetnsync.testeragp9.network_simulator.presentation.components.rememberNetworkSimulator
+import com.jetnsync.testeragp9.network_simulator.api.rememberNetworkSimulator
 import com.jetnsync.testeragp9.ui.theme.TesterAGP9Theme
-import com.jetnsync.testeragp9.ultra_ship.api.rememberUltraShipState
-import com.jetnsync.testeragp9.ultra_ship.presentation.SduiScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {

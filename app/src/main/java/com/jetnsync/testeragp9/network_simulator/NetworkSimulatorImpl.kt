@@ -1,5 +1,6 @@
 package com.jetnsync.testeragp9.network_simulator
 
+import com.jetnsync.testeragp9.network_simulator.api.NetworkSimulator
 import com.jetnsync.testeragp9.util.logD
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job

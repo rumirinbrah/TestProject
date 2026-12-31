@@ -1,11 +1,8 @@
-package com.jetnsync.testeragp9.network_simulator.presentation.components
+package com.jetnsync.testeragp9.network_simulator.api
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.jetnsync.testeragp9.network_simulator.NetworkSimulator
-import com.jetnsync.testeragp9.network_simulator.api.NetworkSimulatorDefault
 
 @Composable
 fun rememberNetworkSimulator(
@@ -22,8 +19,8 @@ fun rememberNetworkSimulator(
         )
     ) {
         NetworkSimulatorState(
-            simulator = simulator,
-            _profileConfig = config,
+            simulator = simulator ,
+            _profileConfig = config ,
             _isOnline = isOnline
         )
     }

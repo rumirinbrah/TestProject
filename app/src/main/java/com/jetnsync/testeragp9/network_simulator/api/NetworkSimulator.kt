@@ -1,5 +1,6 @@
-package com.jetnsync.testeragp9.network_simulator
+package com.jetnsync.testeragp9.network_simulator.api
 
+import com.jetnsync.testeragp9.network_simulator.NetworkProfile
 import kotlinx.coroutines.flow.StateFlow
 
 interface NetworkSimulator {

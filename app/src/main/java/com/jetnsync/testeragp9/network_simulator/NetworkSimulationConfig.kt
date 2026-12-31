@@ -16,6 +16,7 @@ data class NetworkSimulationConfig(
     val jitterMs : Long = 0,
     val failureRate : Float = 0f,
     val midwayFailureRate : Float = 0f,
+    val lostResponseRate : Float = 0f,
     val onlineTimeMs : LongRange? = null,
     val offlineTimeMs : LongRange? = null,
     val downloadKbps : Int? = null,

@@ -15,7 +15,8 @@ enum class NetworkProfile(val config : NetworkSimulationConfig){
             latencyMs = 80 ,
             jitterMs = 30 ,
             failureRate = 0.002f ,
-            midwayFailureRate = 0.001f
+            midwayFailureRate = 0.001f,
+            lostResponseRate = 0.001f
         )
     ) ,
 
@@ -29,7 +30,8 @@ enum class NetworkProfile(val config : NetworkSimulationConfig){
             onlineTimeMs = 60_000L..180_000L ,
             offlineTimeMs = 1_000L..3_000L ,
             downloadKbps = 1_600 ,
-            uploadKbps = 750
+            uploadKbps = 750,
+            lostResponseRate = 0.01f
         )
     ) ,
 
@@ -43,7 +45,8 @@ enum class NetworkProfile(val config : NetworkSimulationConfig){
             onlineTimeMs = 45_000L..120_000L ,
             offlineTimeMs = 2_000L..8_000L ,
             downloadKbps = 240 ,
-            uploadKbps = 120
+            uploadKbps = 120,
+            lostResponseRate = 0.03f
         )
     ) ,
 
@@ -57,7 +60,8 @@ enum class NetworkProfile(val config : NetworkSimulationConfig){
             onlineTimeMs = 20_000L..45_000L ,
             offlineTimeMs = 3_000L..10_000L ,
             downloadKbps = 50 ,
-            uploadKbps = 25
+            uploadKbps = 25,
+            lostResponseRate = 0.08f
         )
     ) ,
 

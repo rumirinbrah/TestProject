@@ -59,6 +59,17 @@ class NetworkSimulatorInterceptor(
             "intercept : Proceeding with request"
         }
 
+        //======== LOST RESPONSE =======
+        if (Random.Default.nextFloat() < config.lostResponseRate) {
+            logD {
+                "intercept : Response will be lost"
+            }
+            // Sent for real, so the server does the work but the app never learns the outcome.
+            chain.proceed(chain.request()).close()
+            sleepWithCancellationGuard(chain.call() , timeoutMs.toLong())
+            throw SocketTimeoutException("Simulated lost response")
+        }
+
         //======== FAILURE 20B wala =======
         val shouldFail = Random.Default.nextFloat() < config.midwayFailureRate
         return if (shouldFail) {

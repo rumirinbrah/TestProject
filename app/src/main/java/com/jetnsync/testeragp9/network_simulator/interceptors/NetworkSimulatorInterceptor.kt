@@ -13,6 +13,8 @@ class NetworkSimulatorInterceptor(
     private val networkSimulator: NetworkSimulator
 ) : Interceptor {
 
+    private val UNKNOWN_CONTENT_LENGTH_CUTOFF = 32_768L
+
     override fun intercept(chain: Interceptor.Chain): Response {
         val config = networkSimulator.config.value.config
 
@@ -70,17 +72,18 @@ class NetworkSimulatorInterceptor(
             throw SocketTimeoutException("Simulated lost response")
         }
 
-        //======== FAILURE 20B wala =======
+        //======== MIDWAY FAILURE =======
         val shouldFail = Random.Default.nextFloat() < config.midwayFailureRate
         return if (shouldFail) {
             logD {
                 "intercept : Request will fail"
             }
             val response = chain.proceed(chain.request())
+            // TODO do we need null checks here?
             response.newBuilder()
                 .body(
                     DirtyResponseBody(
-                        failAfterBytes = 20L ,
+                        failAfterBytes = randomCutoffPoint(response.body!!.contentLength()) ,
                         body = response.body!!
                     )
                 )
@@ -92,5 +95,15 @@ class NetworkSimulatorInterceptor(
             chain.proceed(chain.request())
         }
 
+    }
+
+    private fun randomCutoffPoint(contentLength : Long) : Long{
+        return Random.nextLong(
+            if(contentLength>0){
+                contentLength
+            }else{
+                UNKNOWN_CONTENT_LENGTH_CUTOFF
+            }
+        )
     }
 }

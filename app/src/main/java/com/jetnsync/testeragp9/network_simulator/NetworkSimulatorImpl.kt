@@ -28,10 +28,10 @@ class NetworkSimulatorImpl(
     private var connectivityJob : Job? = null
 
     init {
-        updateConfig(NetworkProfile.VERY_POOR)
+        updateProfile(NetworkProfile.VERY_POOR)
     }
 
-    override fun updateConfig(profile: NetworkProfile) {
+    override fun updateProfile(profile: NetworkProfile) {
         logD {
             "updateConfig : $profile"
         }

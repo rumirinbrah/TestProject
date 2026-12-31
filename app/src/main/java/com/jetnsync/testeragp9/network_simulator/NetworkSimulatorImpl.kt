@@ -1,7 +1,10 @@
 package com.jetnsync.testeragp9.network_simulator
 
 import com.jetnsync.testeragp9.network_simulator.api.NetworkSimulator
-import com.jetnsync.testeragp9.util.logD
+import com.jetnsync.testeragp9.network_simulator.util.SimulatorLogger.logD
+import com.jetnsync.testeragp9.network_simulator.util.SimulatorLogger.logE
+import com.jetnsync.testeragp9.network_simulator.util.SimulatorLogger.logI
+import com.jetnsync.testeragp9.network_simulator.util.SimulatorLogger.logW
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -33,7 +36,7 @@ class NetworkSimulatorImpl(
     }
 
     override fun updateProfile(profile: NetworkProfile) {
-        logD {
+        logI {
             "updateConfig : $profile"
         }
         _config.update {
@@ -63,7 +66,7 @@ class NetworkSimulatorImpl(
     private fun doConnectivityCycle(config: NetworkSimulationConfig) : Job{
         return scope.launch {
             require(config.onlineTimeMs!=null && config.offlineTimeMs!=null){
-                logD {
+                logE {
                     "doConnectivityCycle : Invalid config!"
                 }
                 throw RuntimeException("Wrong NetworkSimulator config!!")
@@ -79,7 +82,7 @@ class NetworkSimulatorImpl(
                     config.onlineTimeMs.first ,
                     config.onlineTimeMs.last
                 )
-                logD {
+                logI {
                     "doConnectivityCycle : Going online for $onlineTime"
                 }
                 delay(onlineTime)
@@ -87,7 +90,7 @@ class NetworkSimulatorImpl(
                 //======== OFFLINE =======
                 _isOnline.update { false }
                 val offlineTime = Random.nextLong(config.offlineTimeMs.first, config.offlineTimeMs.last)
-                logD {
+                logW {
                     "doConnectivityCycle : Going offline for $offlineTime"
                 }
                 delay(offlineTime)

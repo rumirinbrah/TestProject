@@ -1,6 +1,6 @@
 package com.jetnsync.testeragp9.network_simulator.worms
 
-import com.jetnsync.testeragp9.util.logD
+import com.jetnsync.testeragp9.network_simulator.util.SimulatorLogger.logW
 import okhttp3.MediaType
 import okhttp3.ResponseBody
 import okio.Buffer
@@ -50,7 +50,7 @@ class DirtyResponseBody(
             }
 
             private fun fail() : Nothing {
-                this@DirtyResponseBody.logD {
+                this@DirtyResponseBody.logW {
                     "source : Simulated midway request failure after $bytesRead bytes"
                 }
                 throw IOException("Connection failed halfway!")

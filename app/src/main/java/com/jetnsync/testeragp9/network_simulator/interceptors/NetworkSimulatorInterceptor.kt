@@ -3,7 +3,9 @@ package com.jetnsync.testeragp9.network_simulator.interceptors
 import com.jetnsync.testeragp9.network_simulator.api.NetworkSimulator
 import com.jetnsync.testeragp9.network_simulator.util.sleepWithCancellationGuard
 import com.jetnsync.testeragp9.network_simulator.worms.DirtyResponseBody
-import com.jetnsync.testeragp9.util.logD
+import com.jetnsync.testeragp9.network_simulator.util.SimulatorLogger.logD
+import com.jetnsync.testeragp9.network_simulator.util.SimulatorLogger.logV
+import com.jetnsync.testeragp9.network_simulator.util.SimulatorLogger.logW
 import okhttp3.Interceptor
 import okhttp3.Response
 import java.net.SocketTimeoutException
@@ -20,7 +22,7 @@ class NetworkSimulatorInterceptor(
 
         //======== OFFLINE =======
         if (!networkSimulator.isOnline.value) {
-            logD {
+            logW {
                 "intercept : Device offline"
             }
             throw okio.IOException("Simulated network unavailable")
@@ -28,7 +30,7 @@ class NetworkSimulatorInterceptor(
 
         //======== FAILURE =======
         if (Random.Default.nextFloat() < config.failureRate) {
-            logD {
+            logW {
                 "intercept : Request failed"
             }
             throw okio.IOException("Simulated network failure")
@@ -44,7 +46,7 @@ class NetworkSimulatorInterceptor(
         //======== TIMEOUT =======
         val timeoutMs = chain.readTimeoutMillis()
         if (timeoutMs in 1..<delayMs) {
-            logD {
+            logW {
                 "intercept : Request will time out after $timeoutMs ms"
             }
             sleepWithCancellationGuard(chain.call() , timeoutMs.toLong())
@@ -57,13 +59,13 @@ class NetworkSimulatorInterceptor(
             }
             sleepWithCancellationGuard(chain.call() , delayMs)
         }
-        logD {
+        logV {
             "intercept : Proceeding with request"
         }
 
         //======== LOST RESPONSE =======
         if (Random.Default.nextFloat() < config.lostResponseRate) {
-            logD {
+            logW {
                 "intercept : Response will be lost"
             }
             // Sent for real, so the server does the work but the app never learns the outcome.
@@ -75,7 +77,7 @@ class NetworkSimulatorInterceptor(
         //======== MIDWAY FAILURE =======
         val shouldFail = Random.Default.nextFloat() < config.midwayFailureRate
         return if (shouldFail) {
-            logD {
+            logW {
                 "intercept : Request will fail"
             }
             val response = chain.proceed(chain.request())
@@ -89,7 +91,7 @@ class NetworkSimulatorInterceptor(
                 )
                 .build()
         } else {
-            logD {
+            logV {
                 "intercept : Request will not fail"
             }
             chain.proceed(chain.request())

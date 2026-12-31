@@ -4,7 +4,7 @@ import com.jetnsync.testeragp9.network_simulator.api.NetworkSimulator
 import com.jetnsync.testeragp9.network_simulator.throttle.BandwidthLimiter
 import com.jetnsync.testeragp9.network_simulator.worms.ThrottledRequestBody
 import com.jetnsync.testeragp9.network_simulator.worms.ThrottledResponseBody
-import com.jetnsync.testeragp9.util.logD
+import com.jetnsync.testeragp9.network_simulator.util.SimulatorLogger.logD
 import okhttp3.Interceptor
 import okhttp3.Request
 import okhttp3.Response

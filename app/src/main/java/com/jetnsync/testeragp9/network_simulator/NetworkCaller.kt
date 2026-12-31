@@ -25,7 +25,8 @@ import com.jetnsync.testeragp9.network_simulator.presentation.NetworkSimulationS
 import com.jetnsync.testeragp9.network_simulator.api.NetworkSimulatorState
 import com.jetnsync.testeragp9.network_simulator.retrofit.MealApi
 import com.jetnsync.testeragp9.network_simulator.retrofit.MealRepository
-import com.jetnsync.testeragp9.util.logD
+import com.jetnsync.testeragp9.network_simulator.util.SimulatorLogger.logD
+import com.jetnsync.testeragp9.network_simulator.util.SimulatorLogger.logI
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -107,7 +108,7 @@ class NetworkCallerViewModel(
                         "getCats : Cats loaded : ${cats.categories}"
                     }
                 }
-                this@NetworkCallerViewModel.logD {
+                this@NetworkCallerViewModel.logI {
                     "getCats : Request completed in $timeMillis"
                 }
             } catch (e: Exception) {

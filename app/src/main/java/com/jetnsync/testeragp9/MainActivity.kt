@@ -12,17 +12,24 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.jetnsync.testeragp9.network_simulator.NetworkCaller
 import com.jetnsync.testeragp9.network_simulator.UIEvents
 import com.jetnsync.testeragp9.network_simulator.presentation.NetworkSimulatorFab
 import com.jetnsync.testeragp9.network_simulator.api.rememberNetworkSimulator
+import com.jetnsync.testeragp9.network_simulator.presentation.DraggableNetworkSimulatorFab
 import com.jetnsync.testeragp9.ui.theme.TesterAGP9Theme
 import kotlinx.coroutines.launch
 
@@ -38,6 +45,9 @@ class MainActivity : ComponentActivity() {
                 val scope = rememberCoroutineScope()
                 val context = LocalContext.current
                 val state = rememberNetworkSimulator()
+                var parentSize by remember {
+                    mutableStateOf(IntSize.Zero)
+                }
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize() ,
@@ -49,6 +59,9 @@ class MainActivity : ComponentActivity() {
                         Modifier
                             .fillMaxSize()
                             .padding(innerPadding)
+                            .onGloballyPositioned{
+                                parentSize = it.size
+                            }
                     ) {
                         NetworkCaller(
                             simulatorState = state,
@@ -62,9 +75,11 @@ class MainActivity : ComponentActivity() {
                                 }
                             }
                         )
-                        NetworkSimulatorFab(
-                            Modifier.align(Alignment.BottomEnd)
-                                .padding(8.dp),
+                        DraggableNetworkSimulatorFab(
+                            Modifier
+//                                .align(Alignment.BottomEnd)
+                            ,
+                            parentSize = parentSize,
                             onClick = {
                                 state.launch()
                             }
